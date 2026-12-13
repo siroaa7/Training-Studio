@@ -1,0 +1,1083 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+}
+
+/* Media never grows wider than its container */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Sticky header: stays visible while scrolling */
+header {
+    height: 4.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+}
+
+/* Same as header height */
+section {
+    scroll-margin-top: 4.5rem;
+}
+
+.container {
+    width: min(90%, 1120px);
+    margin-inline: auto;
+}
+
+/* ---------- Desktop menu ---------- */
+.desktop-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;          /* logo left, links right */
+    gap: 2rem;
+    height: 100%;
+    width: 100%;
+    padding: 0 clamp(1rem, 5vw, 6rem);       /* side space shrinks with the screen */
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    display: flex;
+    text-transform: uppercase;
+    gap: 0.625rem;
+    height: auto;
+    cursor: pointer;
+}
+
+.logo h1 {
+    font-size: 1.75rem;
+}
+
+.logo #studio {
+    color: #ED563B;
+}
+
+.desktop-menu a {
+    text-decoration: none;
+    color: black;
+}
+
+.desktop-menu .navigation {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+}
+
+.desktop-menu .navigation .menus-link {
+    display: flex;
+    gap: 0.3125rem;
+    scroll-target-group: auto;
+}
+
+.desktop-menu .navigation .menus-link li {
+    list-style: none;
+}
+
+.desktop-menu .navigation .menus-link li a {
+    text-decoration: none;
+    font-size: 0.8125rem;
+    padding: 0.6875rem 0.75rem;
+    text-align: center;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.25rem;
+    color: black;
+}
+
+.desktop-menu .navigation .menus-link li a:hover {
+    color: #ED563B;
+}
+
+.desktop-menu .navigation .btn {
+    display: flex;
+    font-size: 0.8125rem;
+    padding: 0.6875rem 1.0625rem;
+    background-color: #ed563b;
+    color: #fff;
+    text-align: center;
+    justify-content: center;
+    font-weight: 400;
+    text-transform: uppercase;
+    transition: all .3s;
+    height: auto;
+    line-height: 1.25rem;
+    width: 6.25rem;
+    border: none;
+    cursor: pointer;
+}
+
+.desktop-menu .navigation a {
+    text-decoration: none;
+}
+
+/* The link whose section is currently in view stays colored */
+.desktop-menu .navigation .menus-link a:target-current {
+    color: #ED563B;
+}
+
+/* Hamburger menu */
+.hamburger {
+    display: none;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    display: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 4.5rem);
+    height: calc(100svh - 4.5rem);           /* accounts for mobile browser bars */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+    z-index: 1;
+}
+
+.home-section {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0 1.25rem;
+    text-align: center;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.home-section .hero-title {
+    display: flex;
+    flex-wrap: wrap;                         /* wraps instead of overflowing */
+    justify-content: center;
+    gap: 0.625rem;
+    font-size: clamp(2.25rem, 7vw, 5rem);    /* scales with the screen */
+}
+
+.home-section .accent {
+    color: #ED563B;
+}
+
+.btn {
+    font-size: 0.8125rem;
+    padding: 0.75rem 1.25rem;
+    background-color: #ed563b;
+    color: #fff;
+    text-align: center;
+    font-weight: 400;
+    text-transform: uppercase;
+    transition: all .3s;
+    height: auto;
+    width: auto;
+    border: none;
+    cursor: pointer;
+}
+
+/* ---------- About section ---------- */
+.about {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    min-height: calc(100vh - 4.5rem);
+    margin: 1.25rem 3.125rem;
+}
+
+/* Flexbox: header on top, cards below */
+.about .about-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+}
+
+.about .about-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.about .about-header p {
+    max-width: 700px;
+    font-size: 0.875rem;
+    color: #7A7A7A;
+    max-width: 700px;
+}
+
+.about .about-title {
+    display: flex;
+    justify-content: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    gap: 0.625rem;
+    font-size: 1.7rem;
+}
+
+.about .about-title .accent {
+    color: #ED563B;
+}
+
+/* Outer grid: 2 columns of cards */
+.about .about-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem 4rem;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Inner grid: icon | text */
+.about .content {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr;
+    column-gap: 1.875rem;
+    align-content: start;
+}
+
+/* Icon sits in column 1 and spans all 3 text rows */
+.about .content img {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 6.25rem;
+    height: 6.25rem;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+/* Text stacks in column 2 */
+.about .content h4,
+.about .content p,
+.about .content > a {
+    grid-column: 2;
+}
+
+.about .content h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #232d39;
+    margin-bottom: 0.5rem;
+}
+
+.about .content p {
+    font-size: 0.875rem;
+    color: #7A7A7A;
+    line-height: 1.7;
+}
+
+/* Inline links inside the paragraph (blue) */
+.about .content p a {
+    color: #2a6df4;
+    text-decoration: none;
+}
+
+/* "Discover More" link (direct child only, so inline links stay normal) */
+.about .content > a {
+    margin-top: 0.5rem;
+    color: #ED563B;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+/* ---------- Become a Member section ---------- */
+.become-member {
+    min-height: 419px;
+    padding: 5rem 0;
+    background: linear-gradient(rgba(14, 14, 14, 0.7), rgba(5, 5, 5, 0.7)), url('https://images.unsplash.com/photo-1689877020200-403d8542d95d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-attachment: fixed;
+}
+
+.become-member .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    gap: 1rem;
+}
+
+.become-member .container .section-title {
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+    letter-spacing: 0.0625rem;
+    text-align: center;
+}
+
+.section-title .accent {
+    color: #ED563B;
+}
+
+.become-member .container .section-title p {
+    font-size: 1rem;
+    color: #fff;
+}
+
+/* ---------- Classes section ---------- */
+.classes {
+    margin: 6.25rem 0;
+}
+
+.classes .container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.classes .container .classes-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    text-transform: uppercase;
+}
+
+.classes .container .classes-header .section-title {
+    color: black;
+}
+
+.classes .container .classes-header p {
+    font-size: 0.875rem;
+    color: #7A7A7A;
+    max-width: 700px;
+    text-align: center;
+}
+
+.classes .container .classes-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.875rem;
+    width: 100%;
+    margin: 3.125rem 0;
+    padding: 1.875rem;
+}
+
+.classes-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.875rem;
+}
+
+.classes .classes-content {
+    padding: 1.875rem;
+    background-color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.1) 0 0 15px;
+    border-radius: 0.3125rem;
+    font-size: 1.1875rem;
+    letter-spacing: 0.03125rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.classes .classes-content a {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: #232d39;
+}
+
+.classes .classes-content a:hover {
+    color: #ED563B;
+}
+
+.classes-tabs .schedules-card {
+    display: flex;
+    justify-content: center;
+    padding: 1.875rem;
+    background-color: #ED563B;
+    border-radius: 0.3125rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+}
+
+.classes-tabs .schedules-card a {
+    text-decoration: none;
+    color: #232d39;
+}
+
+.schedules-card a:hover {
+    color: #000;
+}
+
+/* Panels: hidden until targeted */
+.classes-info {
+    display: none;
+    scroll-margin-top: 10rem;
+}
+
+.classes-info:target {
+    display: block;
+}
+
+/* Show the first panel when none is targeted */
+.classes-panels:not(:has(.classes-info:target)) .classes-info:first-child {
+    display: block;
+}
+
+.classes-info img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.3125rem;
+}
+
+.classes-info h4 {
+    color: #232D39;
+    font-size: 1.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.03125rem;
+    margin-bottom: 1.25rem;
+    margin-top: 1.875rem;
+}
+
+.classes-info p {
+    font-size: 0.875rem;
+    color: #7A7A7A;
+    margin-bottom: 1.75rem
+}
+
+.classes-info a {
+    display: inline-block;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.25rem;
+    background-color: #ED563B;
+    color: #fff;
+    text-align: center;
+    font-weight: 400;
+    text-transform: uppercase;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+/* ---------- Schedules section ---------- */
+.schedules {
+    min-height: 120vh;
+    padding: 7.5rem 0;
+    background: linear-gradient(rgba(14, 14, 14, 0.7), rgba(52, 52, 52, 0.9)), url('https://images.unsplash.com/photo-1738523686619-1b3b5d2405ee?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.schedules .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.schedules .container .shcedules-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.schedules .container .shcedules-header .section-title {
+    color: #fff;
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 4.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.schedules .container .shcedules-header p {
+    color: white;
+    font-size: 0.875rem;
+    line-height: 1.5625rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.schedules .container .schedule-table .schedule-tabs {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;                         /* days wrap instead of overflowing */
+    justify-content: center;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.schedules .container .schedule-table .schedule-tabs a {
+    text-decoration: none;
+    color: white;
+}
+
+.schedules .container .schedule-table .schedule-tabs li {
+    list-style: none;
+    text-transform: capitalize;
+    margin-right: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: 0.3s ease-in-out;
+    word-spacing: 0.3125rem;
+}
+
+.schedules .container .schedule-table .schedule-tabs span:hover {
+    color: #ED563B;
+}
+
+.schedules .container .schedule-table {
+    width: 100%;
+}
+
+.schedules .container .schedule-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    color: #fff;
+    font-size: 0.9375rem;
+    letter-spacing: 0.03125rem;
+    margin-top: 1.875rem;
+}
+
+.schedules .container .schedule-table td {
+    border: 0.0625rem solid #fff;
+    height: 6.25rem;
+    padding: 0.625rem 1.25rem;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;                 /* long names wrap inside the cell */
+}
+
+/* optional: orange name highlight */
+.schedules .container .schedule-table .highlight {
+    background-color: #ED563B;
+    padding: 0.25rem 0.375rem;
+}
+
+/* Hide every day table */
+.schedule-day {
+    display: none;
+    scroll-margin-top: 14rem;                /* keeps the day tabs in view after the jump */
+}
+
+/* Show the one the URL points to */
+.schedule-day:target {
+    display: table;
+}
+
+/* Show Monday when nothing is selected yet */
+.schedule-table:not(:has(.schedule-day:target)) #monday {
+    display: table;
+}
+
+/* Hover color */
+.schedules .container .schedule-table .schedule-tabs a:hover {
+    color: #ED563B;
+}
+
+/* Selected day stays colored */
+.schedule-table:not(:has(.schedule-day:target)) a[href="#monday"],
+.schedule-table:has(#monday:target) a[href="#monday"],
+.schedule-table:has(#tuesday:target) a[href="#tuesday"],
+.schedule-table:has(#wednesday:target) a[href="#wednesday"],
+.schedule-table:has(#thursday:target) a[href="#thursday"],
+.schedule-table:has(#friday:target) a[href="#friday"] {
+    color: #ED563B;
+}
+
+/* ---------- Expert trainers section ---------- */
+.expert-trainers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.expert-trainers .container .header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin-top: 6.25rem;
+    gap: 0.625rem;
+}
+
+.expert-trainers .container .header h2 {
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 4.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: 0.03125rem;
+}
+
+.expert-trainers .container .header p {
+    font-size: 0.875rem;
+    line-height: 1.5625rem;
+    color: #7a7a7a;
+}
+
+.expert-trainers .container .trainer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.625rem;
+    margin-top: 3.125rem;
+}
+
+.expert-trainers .container .trainer-grid .trainer {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 0.3125rem;
+    box-shadow: 0rem 0rem 0.9375rem rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+}
+
+.expert-trainers .container .trainer-grid .trainer h4 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: #232d39;
+    letter-spacing: 0.03125rem;
+    margin-bottom: 1.125rem;
+}
+
+.expert-trainers .container .trainer-grid .trainer span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #ed563b;
+    display: inline-block;
+    margin-top: 1.5625rem;
+    margin-bottom: 0.625rem;
+}
+
+.expert-trainers .container .trainer-grid .trainer p {
+    font-size: 0.875rem;
+    line-height: 1.5625rem;
+    color: #7a7a7a;
+}
+
+.expert-trainers .container .trainer-social {
+    display: flex;
+    margin-top: 1.25rem;
+    gap: 0.9375rem;
+}
+
+.expert-trainers .container .trainer-social li {
+    list-style: none;
+}
+
+.expert-trainers .container .trainer-social a {
+    color: #000;
+}
+
+.expert-trainers .container .trainer-social a:hover {
+    color: #ED563B;
+}
+
+/* ---------- Contact us form ---------- */
+.contact-us {
+    margin-top: 6.25rem;
+}
+
+.contact-us .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.contact-us .contact-grid .map .map-frame {
+    width: 100%;
+    height: 31.25rem;
+    border: 0;
+}
+
+.contact-us .contact-grid .contact-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(rgba(14, 14, 14, 0.7), rgba(52, 52, 52, 0.9)), url('https://images.unsplash.com/photo-1690731033723-ad718c6e585a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center/cover no-repeat;
+    min-height: 31.25rem;                       /* grows if the form is taller */
+}
+
+.contact-us .contact-grid .contact-form .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375rem;
+    width: 90%;
+    max-width: 34.375rem;
+    height: auto;
+    padding: 1.875rem;
+    background-color: #fff;
+    box-shadow: 0 0.3125rem 1.5625rem rgba(0, 0, 0, 0.15);
+    border-radius: 0.3125rem;
+}
+
+/* Name + Email: one row, each takes half */
+.contact-us .contact-grid .contact-form .form .name-mail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9375rem;
+    width: 100%;
+}
+
+/* Subject + Message: stacked, full width */
+.contact-us .contact-grid .contact-form .form .message {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375rem;
+    width: 100%;
+}
+
+/* All fields */
+.contact-us .contact-grid .contact-form .form input,
+.contact-us .contact-grid .contact-form .form textarea {
+    width: 100%;
+    min-width: 0;                            /* lets fields shrink inside the grid */
+    padding: 0.875rem 1rem;
+    border: 0.0625rem solid #ddd;
+    border-radius: 0.1875rem;
+    background: #fafafa;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #232d39;
+    transition: border-color 0.3s;
+}
+
+/* Textarea */
+.contact-us .contact-grid .contact-form .form textarea {
+    height: 10rem;
+    resize: none;
+}
+
+.contact-us .contact-grid .contact-form .form .btn {
+    align-self: flex-start;
+    padding: 0.875rem 1.75rem;
+}
+
+/* ---------- Footer ---------- */
+.footer .container p {
+    background-color: #ffffff;
+    color: #232d39;
+    font-size: 0.8125rem;
+    text-align: center;
+    padding: 2rem;
+}
+
+.footer .container a {
+    color: #ED563B;
+    text-decoration: none;
+}
+
+/* =====================================================
+   TABLETS AND SMALLER (hamburger menu starts here)
+   ===================================================== */
+@media (max-width: 992px) {
+
+    /* ----- Navigation ----- */
+    .desktop-menu {
+        display: none;
+    }
+
+    header {
+        height: 4.5rem;
+    }
+        .hamburger {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        right: 3%;
+        width: 3.125rem;
+        height: 4.5rem;
+        border: none;
+        background: transparent;
+        font-size: 2rem;
+        cursor: pointer;
+        z-index: 1002;
+    }
+
+    /* Top bar: always visible, holds the logo */
+    .mobile-menu {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        height: 4.5rem;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        z-index: 1001;
+    }
+
+    .mobile-menu .logo {
+        margin-left: 1.25rem;
+        height: 100%;
+        align-items: center;
+    }
+
+    /* Links panel: hangs below the bar and drops down */
+    .mobile-menu .navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        overflow: hidden;
+        max-height: 0;
+        visibility: hidden;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        transition: max-height 350ms ease-in-out, visibility 0s linear 350ms;
+    }
+
+    .mobile-menu[data-visible="true"] .navigation {
+        max-height: calc(100dvh - 4.5rem);
+        overflow-y: auto;
+        visibility: visible;
+        transition: max-height 350ms ease-in-out, visibility 0s;
+    }
+
+    .mobile-menu .navigation .menus-link {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .mobile-menu .navigation .menus-link li {
+        width: 100%;
+        list-style: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-menu .navigation .menus-link li a {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        line-height: 3.125rem;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #232d39;
+    }
+
+    .mobile-menu .navigation .menus-link li a:hover,
+    .mobile-menu .navigation .menus-link li a.active {
+        color: #ed563b;
+    }
+
+    .mobile-menu .navigation .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 3.125rem;
+        border: none;
+        background-color: #ed563b;
+        color: #fff;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .hamburger i[data-visible="false"] {
+        display: none;
+    }
+
+    .hamburger i[data-visible="true"] {
+        display: block;
+    }
+
+    /* ----- About: single column of cards ----- */
+    .about {
+        margin: 1.25rem;
+    }
+
+    .about .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* ----- Become a member ----- */
+    .become-member {
+        background-attachment: scroll;
+        padding: 3.75rem 1.25rem;
+    }
+
+    /* ----- Classes ----- */
+    .classes {
+        margin: 3.75rem 0;
+    }
+
+    .classes .container .classes-grid {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    /* ----- Schedules ----- */
+    .schedules {
+        min-height: auto;
+        padding: 5rem 0;
+    }
+
+    /* ----- Expert trainers: 2 columns ----- */
+    .expert-trainers .container .header {
+        margin-top: 3.75rem;
+    }
+
+    .expert-trainers .container .trainer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    /* ----- Contact: map on top, form below ----- */
+    .contact-us {
+        margin-top: 3.75rem;
+    }
+
+    .contact-us .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-us .contact-grid .map .map-frame {
+        height: 21.875rem;
+    }
+
+    .contact-us .contact-grid .contact-form {
+        min-height: auto;
+        padding: 2.5rem 0;
+    }
+}
+
+/* =====================================================
+   PHONES
+   ===================================================== */
+@media (max-width: 36rem) {
+
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+
+    /* Line breaks inside intro paragraphs look broken on narrow screens */
+    .classes .container .classes-header p br,
+    .schedules .container .shcedules-header p br {
+        display: none;
+    }
+
+    /* ----- About ----- */
+    .about .content {
+        grid-template-columns: 5rem 1fr;
+        column-gap: 1.25rem;
+    }
+
+    .about .content img {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .about .about-section {
+        gap: 2.5rem;
+    }
+
+    /* ----- Classes ----- */
+    .classes .classes-content,
+    .classes-tabs .schedules-card {
+        padding: 1.25rem;
+        font-size: 1.0625rem;
+    }
+
+    .classes-tabs {
+        gap: 1.25rem;
+    }
+
+    .classes-info h4 {
+        font-size: 1.25rem;
+    }
+
+    /* ----- Schedules: smaller table so 4 columns fit ----- */
+    .schedules {
+        padding: 3.75rem 0;
+    }
+
+    .schedules .container .schedule-table .schedule-tabs li {
+        margin-right: 0;
+        font-size: 0.875rem;
+    }
+
+    .schedules .container .schedule-table table {
+        font-size: 0.75rem;
+        letter-spacing: 0;
+    }
+
+    .schedules .container .schedule-table td {
+        height: 4rem;
+        padding: 0.375rem;
+    }
+
+    /* ----- Trainers: 1 column ----- */
+    .expert-trainers .container .trainer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expert-trainers .container .trainer-grid .trainer {
+        padding: 1.5625rem;
+    }
+
+    /* ----- Contact ----- */
+    .contact-us .contact-grid .map .map-frame {
+        height: 18.75rem;
+    }
+
+    .contact-us .contact-grid .contact-form .form {
+        padding: 1.25rem;
+    }
+
+    .contact-us .contact-grid .contact-form .form .name-mail {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-us .contact-grid .contact-form .form textarea {
+        height: 8.125rem;
+    }
+}
